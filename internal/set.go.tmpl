@@ -604,9 +604,9 @@ func (s Set) {{.Name}}(other Set) Set { return {{.Expr}} }
 {{- if $s.Dynamic}}
 func (s *Set) Assign{{.Name}}(other Set) { s.v.Assign2(&other.v, (*bit64.Set).Assign{{.Name}})}
 {{- else if $s.ForcePtr}}
-func (s *Set) Assign{{.Name}}(other *Set) { paged.Slice(s[:]).Set2(other[:], (*bit64.Set).Assign{{.Name}}) }
+func (s *Set) Assign{{.Name}}(other *Set) { paged.Slice(s[:]).Assign{{if $s.Long}}Long{{end}}{{.Name}}(other[:]) }
 {{- else if $s.Large}}
-func (s *Set) Assign{{.Name}}(other Set) { paged.Slice(s[:]).Set2(other[:], (*bit64.Set).Assign{{.Name}}) }
+func (s *Set) Assign{{.Name}}(other Set) { paged.Slice(s[:]).Assign{{.Name}}(other[:]) }
 {{- else}}
 func (s *Set) Assign{{.Name}}(other Set) { {{.Expr2}} }
 {{- end}}
