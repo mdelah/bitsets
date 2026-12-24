@@ -259,22 +259,22 @@ func (s *Set) Imply(other *Set) *Set {
 }
 
 // AssignSub assigns the set of values present on the left but not right.
-func (s *Set) AssignSub(other *Set) { paged.Slice(s[:]).Set2(other[:], (*bit64.Set).AssignSub) }
+func (s *Set) AssignSub(other *Set) { paged.Slice(s[:]).AssignLongSub(other[:]) }
 
 // AssignAnd assigns the set of values common to both sides.
-func (s *Set) AssignAnd(other *Set) { paged.Slice(s[:]).Set2(other[:], (*bit64.Set).AssignAnd) }
+func (s *Set) AssignAnd(other *Set) { paged.Slice(s[:]).AssignLongAnd(other[:]) }
 
 // AssignOr assigns the set of values on either side (or both).
-func (s *Set) AssignOr(other *Set) { paged.Slice(s[:]).Set2(other[:], (*bit64.Set).AssignOr) }
+func (s *Set) AssignOr(other *Set) { paged.Slice(s[:]).AssignLongOr(other[:]) }
 
 // AssignXor assigns the set of values on exactly one side.
-func (s *Set) AssignXor(other *Set) { paged.Slice(s[:]).Set2(other[:], (*bit64.Set).AssignXor) }
+func (s *Set) AssignXor(other *Set) { paged.Slice(s[:]).AssignLongXor(other[:]) }
 
 // AssignNor assigns the set of values absent from both sides.
-func (s *Set) AssignNor(other *Set) { paged.Slice(s[:]).Set2(other[:], (*bit64.Set).AssignNor) }
+func (s *Set) AssignNor(other *Set) { paged.Slice(s[:]).AssignLongNor(other[:]) }
 
 // AssignIff assigns the set of values on both sides, or neither.
-func (s *Set) AssignIff(other *Set) { paged.Slice(s[:]).Set2(other[:], (*bit64.Set).AssignIff) }
+func (s *Set) AssignIff(other *Set) { paged.Slice(s[:]).AssignLongIff(other[:]) }
 
 // AssignImply assigns the set of values on the right side, or not the left.
-func (s *Set) AssignImply(other *Set) { paged.Slice(s[:]).Set2(other[:], (*bit64.Set).AssignImply) }
+func (s *Set) AssignImply(other *Set) { paged.Slice(s[:]).AssignLongImply(other[:]) }
